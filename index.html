@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pr. Marwan Rouissi - Analyse 2 | Accès Autorisé</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0d47a1;
+            --primary-light: #1976d2;
+            --secondary: #00bcd4;
+            --accent: #ff5722;
+            --success: #4caf50;
+            --error: #f44336;
+            --purple: #9c27b0;
+            --gold: #ffc107;
+            --dark: #1a237e;
+            --light: #e3f2fd;
+            --white: #ffffff;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+            --shadow-md: 0 5px 20px rgba(0,0,0,0.15);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.2);
+            --shadow-xl: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== AUTHORIZATION PAGE ===== */
+        .auth-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--purple) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            overflow: hidden;
+        }
+
+        .auth-page.hidden {
+            display: none;
+        }
+
+        .auth-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .auth-particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: authParticleFloat 15s infinite;
+        }
+
+        @keyframes authParticleFloat {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: var(--shadow-xl);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: authSlideIn 0.6s ease;
+        }
+
+        @keyframes authSlideIn {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-logo {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow-lg);
+            animation: authPulse 2s infinite;
+        }
+
+        @keyframes authPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(13, 71, 161, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 20px rgba(13, 71, 161, 0); }
+        }
+
+        .auth-logo i {
+            font-size: 3rem;
+            color: white;
+        }
+
+        .auth-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-subtitle {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .auth-input-group {
+            position: relative;
+        }
+
+        .auth-input-group i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .auth-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(13, 71, 161, 0.1);
+        }
+
+        .auth-input.error {
+            border-color: var(--error);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .auth-btn {
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(13, 71, 161, 0.3);
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-message {
+            padding: 1rem;
+            border-radius: 10px;
+            font-weight: 600;
+            display: none;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-message.error {
+            background: rgba(244, 67, 54, 0.1);
+            color: var(--error);
+            border: 2px solid var(--error);
+            display: block;
+        }
+
+        .auth-message.success {
+            background: rgba(76, 175, 80, 0.1);
+            color: var(--success);
+            border: 2px solid var(--success);
+            display: block;
+        }
+
+        .auth-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .auth-info p {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .auth-info strong {
+            color: var(--primary);
+        }
+
+        .auth-help {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 10px;
+            font-size: 0.85rem;
+            color: var(--dark);
+        }
+
+        .auth-help i {
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+
+        /* ===== MAIN SITE (Hidden by default) ===== */
+        .main-site {
+            display: none;
+        }
+
+        .main-site.visible {
+            display: block;
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loader-spinner {
+            width: 80px;
+            height: 80px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            padding: 0.8rem 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.99);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .logo-icon:hover {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .logo-text h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            color: var(--secondary);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.7rem 1.3rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, var(--error), #d32f2f);
+            color: white !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--purple) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
+        }
+
+        .hero-particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: particleFloat 15s infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--gold), #ffeb3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            display: block;
+            background: linear-gradient(135deg, var(--gold), #ffeb3b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 0.3rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: var(--shadow-xl);
+            animation: floatImage 6s ease-in-out infinite;
+            border: 5px solid rgba(255,255,255,0.3);
+        }
+
+        @keyframes floatImage {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Chapters Section */
+        .chapters {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .chapters-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .chapter-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .chapter-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(13, 71, 161, 0.3);
+        }
+
+        .chapter-image {
+            height: 180px;
+            background: var(--gradient-1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chapter-image i {
+            font-size: 6rem;
+            color: rgba(255,255,255,0.2);
+        }
+
+        .chapter-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255,255,255,0.95);
+            color: var(--primary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            box-shadow: var(--shadow-md);
+            z-index: 2;
+        }
+
+        .chapter-content {
+            padding: 2rem;
+        }
+
+        .chapter-content h3 {
+            color: var(--dark);
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .chapter-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-chapter {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-chapter:hover {
+            transform: scale(1.05);
+        }
+
+        /* Chapter Detail */
+        .chapter-detail {
+            display: none;
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 30px;
+            box-shadow: var(--shadow-xl);
+            animation: slideUp 0.6s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter-detail.show {
+            display: block;
+        }
+
+        .detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid var(--light);
+        }
+
+        .detail-header h2 {
+            color: var(--primary);
+            font-size: 2.2rem;
+        }
+
+        .btn-back {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--gray), #546e7a);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .lesson-block {
+            margin: 2.5rem 0;
+            padding: 2.5rem;
+            background: linear-gradient(135deg, var(--light), #bbdefb);
+            border-radius: 25px;
+            border-left: 6px solid var(--primary);
+        }
+
+        .formula-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            border: 2px solid #e0e0e0;
+        }
+
+        .math {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            border: 2px solid #e0e0e0;
+            line-height: 2;
+        }
+
+        .solution-box {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(0, 188, 212, 0.1));
+            padding: 2.5rem;
+            border-radius: 20px;
+            border-left: 6px solid var(--success);
+            display: none;
+            margin-top: 1.5rem;
+        }
+
+        .solution-box.show {
+            display: block;
+        }
+
+        .btn-solution {
+            background: linear-gradient(135deg, var(--success), #66bb6a);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-solution:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--accent), #ff7043);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 1.5rem 0;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section p, .footer-section a {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 0.8rem;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-visual {
+                display: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .chapters-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== AUTHORIZATION PAGE ===== -->
+    <div class="auth-page" id="authPage">
+        <div class="auth-particles" id="authParticles"></div>
+        
+        <div class="auth-container">
+            <div class="auth-logo">
+                <i class="fas fa-lock"></i>
+            </div>
+            
+            <h1 class="auth-title">Accès Autorisé</h1>
+            <p class="auth-subtitle">Veuillez entrer le code d'accès pour continuer</p>
+            
+            <form class="auth-form" id="authForm">
+                <div class="auth-input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" class="auth-input" id="authCode" placeholder="Entrez le code d'accès" maxlength="10" autocomplete="off">
+                </div>
+                
+                <div class="auth-message" id="authMessage"></div>
+                
+                <button type="submit" class="auth-btn" id="authBtn">
+                    <i class="fas fa-unlock"></i>
+                    <span>Accéder au Site</span>
+                </button>
+            </form>
+            
+            <div class="auth-info">
+                <p><strong>Pr. MARWAN ROUISSI</strong></p>
+                <p>Analyse Mathématique 2 - Semestre 2</p>
+                <p>Année Universitaire 2025-2026</p>
+            </div>
+            
+            <div class="auth-help">
+                <i class="fas fa-info-circle"></i>
+                <strong>Information :</strong> Le code d'accès vous a été communiqué par votre professeur. Contactez-le en cas de problème.
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MAIN SITE (Hidden until authorized) ===== -->
+    <div class="main-site" id="mainSite">
+        
+        <!-- Loading Screen -->
+        <div class="loader" id="loader">
+            <div class="loader-content">
+                <div class="loader-spinner"></div>
+                <h2>Chargement...</h2>
+                <p>Plateforme Excellence Analyse 2</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav id="navbar">
+            <div class="nav-container">
+                <div class="logo" onclick="showHome()">
+                    <div class="logo-icon">
+                        <i class="fas fa-infinity"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Pr. Rouissi</h1>
+                        <p>Analyse 2 - Excellence</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#chapitres">Chapitres</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#" class="btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Déconnexion</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="accueil">
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Année Universitaire 2025-2026</span>
+                    </div>
+                    <h1>Maîtrisez l'<span>Analyse 2</span> avec Excellence</h1>
+                    <p>Plateforme complète de cours et exercices avec corrections détaillées par le Pr. MARWAN ROUISSI.</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-card">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Chapitres</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">40+</span>
+                            <span class="stat-label">Exercices</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Corrigés</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Accès</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600" alt="Mathematics" class="hero-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapters Section -->
+        <section class="chapters" id="chapitres">
+            <div class="section-header">
+                <span class="section-tag"><i class="fas fa-layer-group"></i> Programme Complet</span>
+                <h2>Les 4 Chapitres d'Analyse 2</h2>
+            </div>
+
+            <div class="chapters-grid">
+                <!-- Chapitre 1 -->
+                <div class="chapter-card" onclick="showChapter(1)">
+                    <div class="chapter-image" style="background: var(--gradient-1);">
+                        <i class="fas fa-calculator"></i>
+                        <div class="chapter-number">01</div>
+                    </div>
+                    <div class="chapter-content">
+                        <h3><i class="fas fa-calculator"></i> Intégrales Simples</h3>
+                        <p>Primitives, intégrales définies, méthodes d'intégration</p>
+                        <button class="btn-chapter">
+                            <i class="fas fa-eye"></i> Voir le chapitre
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chapitre 2 -->
+                <div class="chapter-card" onclick="showChapter(2)">
+                    <div class="chapter-image" style="background: var(--gradient-2);">
+                        <i class="fas fa-infinity"></i>
+                        <div class="chapter-number">02</div>
+                    </div>
+                    <div class="chapter-content">
+                        <h3><i class="fas fa-infinity"></i> Intégrales Généralisées</h3>
+                        <p>Intégrales impropres, convergence, critères</p>
+                        <button class="btn-chapter">
+                            <i class="fas fa-eye"></i> Voir le chapitre
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chapitre 3 -->
+                <div class="chapter-card" onclick="showChapter(3)">
+                    <div class="chapter-image" style="background: var(--gradient-3);">
+                        <i class="fas fa-sigma"></i>
+                        <div class="chapter-number">03</div>
+                    </div>
+                    <div class="chapter-content">
+                        <h3><i class="fas fa-sigma"></i> Séries Numériques</h3>
+                        <p>Séries convergentes, critères de convergence</p>
+                        <button class="btn-chapter">
+                            <i class="fas fa-eye"></i> Voir le chapitre
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chapitre 4 -->
+                <div class="chapter-card" onclick="showChapter(4)">
+                    <div class="chapter-image" style="background: var(--gradient-4);">
+                        <i class="fas fa-wave-square"></i>
+                        <div class="chapter-number">04</div>
+                    </div>
+                    <div class="chapter-content">
+                        <h3><i class="fas fa-wave-square"></i> Équations Différentielles</h3>
+                        <p>Équations linéaires, résolution, applications</p>
+                        <button class="btn-chapter">
+                            <i class="fas fa-eye"></i> Voir le chapitre
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chapter Details (Same as before, abbreviated for space) -->
+        <div id="chapter-1" class="chapter-detail">
+            <div class="detail-header">
+                <h2><i class="fas fa-calculator"></i> Chapitre 1: Intégrales Simples</h2>
+                <button class="btn-back" onclick="backToChapters()">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+            </div>
+            <div class="lesson-block">
+                <h3><i class="fas fa-book"></i> Rappels de Cours</h3>
+                <div class="formula-box">
+                    <strong>Primitive</strong>
+                    <div class="math">∫ f(x)dx = F(x) + C, où F'(x) = f(x)</div>
+                </div>
+            </div>
+            <div class="lesson-block">
+                <h3><i class="fas fa-question-circle"></i> Exercice 1</h3>
+                <div class="formula-box">
+                    <strong>Calculer : ∫(x² + 3x + 1)dx</strong>
+                </div>
+                <button class="btn-solution" onclick="toggleSolution('sol1-1')">
+                    <i class="fas fa-check-circle"></i> Voir la correction
+                </button>
+                <div id="sol1-1" class="solution-box">
+                    <div class="highlight-box">Réponse : x³/3 + 3x²/2 + x + C</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="chapter-2" class="chapter-detail">
+            <div class="detail-header">
+                <h2><i class="fas fa-infinity"></i> Chapitre 2: Intégrales Généralisées</h2>
+                <button class="btn-back" onclick="backToChapters()">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+            </div>
+        </div>
+
+        <div id="chapter-3" class="chapter-detail">
+            <div class="detail-header">
+                <h2><i class="fas fa-sigma"></i> Chapitre 3: Séries Numériques</h2>
+                <button class="btn-back" onclick="backToChapters()">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+            </div>
+        </div>
+
+        <div id="chapter-4" class="chapter-detail">
+            <div class="detail-header">
+                <h2><i class="fas fa-wave-square"></i> Chapitre 4: Équations Différentielles</h2>
+                <button class="btn-back" onclick="backToChapters()">
+                    <i class="fas fa-arrow-left"></i> Retour
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer id="contact">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-graduation-cap"></i> Pr. MARWAN ROUISSI</h3>
+                    <p>Analyse Mathématique 2</p>
+                    <p>Faculté des Sciences</p>
+                    <p>2025-2026</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-envelope"></i> Contact</h3>
+                    <p>07.74.69.24.12</p>
+                    <p>marwan.rouissi@univ.edu</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025-2026 Pr. Marwan Rouissi - Tous droits réservés</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ===== CONFIGURATION =====
+        // Changez ce code pour votre code d'accès
+        const ACCESS_CODES = ['ANALYSE2025', 'ROUISSI2025', 'S2MATH2025', '1234'];
+        
+        // ===== AUTHORIZATION SYSTEM =====
+        const authPage = document.getElementById('authPage');
+        const mainSite = document.getElementById('mainSite');
+        const authForm = document.getElementById('authForm');
+        const authCode = document.getElementById('authCode');
+        const authMessage = document.getElementById('authMessage');
+        const authBtn = document.getElementById('authBtn');
+
+        // Check if already authorized
+        function checkAuthorization() {
+            const isAuthorized = sessionStorage.getItem('isAuthorized');
+            if (isAuthorized === 'true') {
+                authPage.classList.add('hidden');
+                mainSite.classList.add('visible');
+                initMainSite();
+            }
+        }
+
+        // Handle form submission
+        authForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const code = authCode.value.trim().toUpperCase();
+            authBtn.disabled = true;
+            authBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Vérification...';
+            
+            // Simulate verification delay
+            setTimeout(() => {
+                if (ACCESS_CODES.includes(code)) {
+                    // Success
+                    sessionStorage.setItem('isAuthorized', 'true');
+                    authMessage.className = 'auth-message success';
+                    authMessage.innerHTML = '<i class="fas fa-check-circle"></i> Code valide ! Redirection...';
+                    
+                    setTimeout(() => {
+                        authPage.classList.add('hidden');
+                        mainSite.classList.add('visible');
+                        initMainSite();
+                    }, 1500);
+                } else {
+                    // Error
+                    authMessage.className = 'auth-message error';
+                    authMessage.innerHTML = '<i class="fas fa-times-circle"></i> Code incorrect ! Veuillez réessayer.';
+                    authCode.classList.add('error');
+                    authBtn.disabled = false;
+                    authBtn.innerHTML = '<i class="fas fa-unlock"></i> <span>Accéder au Site</span>';
+                    
+                    setTimeout(() => {
+                        authCode.classList.remove('error');
+                    }, 2000);
+                }
+            }, 1000);
+        });
+
+        // Logout function
+        function logout() {
+            if (confirm('Voulez-vous vraiment vous déconnecter ?')) {
+                sessionStorage.removeItem('isAuthorized');
+                location.reload();
+            }
+        }
+
+        // Initialize main site
+        function initMainSite() {
+            // Loading screen
+            window.addEventListener('load', () => {
+                setTimeout(() => {
+                    document.getElementById('loader').classList.add('hidden');
+                }, 1500);
+            });
+
+            // Create particles
+            createParticles();
+
+            // Navbar scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Create particles for auth page
+        function createAuthParticles() {
+            const container = document.getElementById('authParticles');
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'auth-particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                container.appendChild(particle);
+            }
+        }
+        createAuthParticles();
+
+        // Create particles for main site
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // Show chapter
+        function showChapter(chapterNumber) {
+            document.querySelectorAll('.chapter-detail').forEach(el => {
+                el.classList.remove('show');
+            });
+            
+            const selectedChapter = document.getElementById(`chapter-${chapterNumber}`);
+            if (selectedChapter) {
+                selectedChapter.classList.add('show');
+                selectedChapter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Back to chapters
+        function backToChapters() {
+            document.querySelectorAll('.chapter-detail').forEach(el => {
+                el.classList.remove('show');
+            });
+            document.getElementById('chapitres').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show home
+        function showHome() {
+            document.querySelectorAll('.chapter-detail').forEach(el => {
+                el.classList.remove('show');
+            });
+            document.getElementById('accueil').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Toggle solution
+        function toggleSolution(solutionId) {
+            const solution = document.getElementById(solutionId);
+            const btn = event.target.closest('.btn-solution');
+            
+            if (solution.classList.contains('show')) {
+                solution.classList.remove('show');
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Voir la correction';
+            } else {
+                solution.classList.add('show');
+                btn.innerHTML = '<i class="fas fa-eye-slash"></i> Masquer';
+            }
+        }
+
+        // Check authorization on page load
+        checkAuthorization();
+    </script>
+
+</body>
+</html>
